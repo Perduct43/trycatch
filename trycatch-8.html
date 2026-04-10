@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button onclick="getdatafromapi()">Show</button>
+    <div id="display"></div>
+</body>
+<script>
+    const userlist = document.getElementById("display")
+    async function getdatafromapi() {
+        try {
+            const fetchthing = await fetch("https://dummyjson.com/products")
+            const data = await fetchthing.json();
+            userlist.innerHTML = data.products.map((user) => (`
+            <div style="border: 1px solid black; border-radius: 8px;>
+                <h2>returnPolicy:${user.returnPolicy}</h2>
+                </div>
+            `))
+            console.log(data)
+        } catch (err) {
+            console.log(err.message, "is wrong")
+        }
+    }
+</script>
+
+</html>
